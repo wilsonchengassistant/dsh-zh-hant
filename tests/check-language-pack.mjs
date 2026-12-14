@@ -132,9 +132,11 @@ console.log('\ndsh-zh-hant\n')
     // 遊), 社群 is normally written with 群 (`cn → t` rewrites it to 羣), and 稽核 is
     // the standard Taiwan word for "audit" (`cn → t` rewrites 核 → 覈 inside it).
     // 核 is the same character in both scripts, so exempting it cannot hide a
-    // Simplified-only form. Flagging our own good output would train everyone to
-    // ignore this check.
-    const TRADITIONAL_VARIANTS = new Set(['游', '群', '核'])
+    // Simplified-only form. 才 likewise exists in both scripts and is the
+    // standard form — `cn → t` rewrites it to the archaic 纔 in the "only then"
+    // sense only (dsh-design-studio's pubHelp uses 才 that way). Flagging our own
+    // good output would train everyone to ignore this check.
+    const TRADITIONAL_VARIANTS = new Set(['游', '群', '核', '才'])
     const convert = pipeline(OpenCC, 't')
     const residue = []
     let values = 0
